@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF8EE">
+  <meta name="description" content="demoluxdev adalah klinik tumbuh kembang anak yang hangat, terukur, dan berpusat pada keluarga.">
+  <meta property="og:title" content="demoluxdev — Tumbuh dengan percaya diri">
+  <meta property="og:description" content="Pendampingan tumbuh kembang anak dalam ruang yang terasa seperti rumah.">
+  <meta property="og:type" content="website">
+  <title>demoluxdev — Tumbuh dengan percaya diri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.171.0/three.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="page-wash" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#beranda" aria-label="demoluxdev, kembali ke beranda">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span>demoluxdev</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <a class="nav-link is-active" href="#beranda">Beranda</a>
+      <a class="nav-link" href="#tentang">Tentang</a>
+      <div class="nav-dropdown">
+        <button class="nav-link dropdown-trigger" type="button" aria-expanded="false">Dokter kami <span>↘</span></button>
+        <div class="doctor-menu" role="menu">
+          <div class="doctor-menu-intro">
+            <span class="eyebrow">Tim yang mendengar</span>
+            <p>Temui para pendamping kecil di balik setiap langkah besar.</p>
+          </div>
+          <a href="#dokter" class="doctor-menu-item" role="menuitem"><span class="mini-avatar avatar-a"></span><span><b>dr. Anindya Prameswari</b><small>Dokter Spesialis Anak</small></span><em>↗</em></a>
+          <a href="#dokter" class="doctor-menu-item" role="menuitem"><span class="mini-avatar avatar-b"></span><span><b>dr. Raditya Mahendra</b><small>Rehabilitasi Medik</small></span><em>↗</em></a>
+          <a href="#dokter" class="doctor-menu-item" role="menuitem"><span class="mini-avatar avatar-c"></span><span><b>Citra Larasati, M.Psi.</b><small>Psikolog Anak</small></span><em>↗</em></a>
+          <a href="#dokter" class="doctor-menu-item" role="menuitem"><span class="mini-avatar avatar-d"></span><span><b>Bagas Wirawan</b><small>Terapis Wicara</small></span><em>↗</em></a>
+          <a href="#dokter" class="doctor-menu-item" role="menuitem"><span class="mini-avatar avatar-e"></span><span><b>Nadira Kusumawardani</b><small>Terapis Okupasi</small></span><em>↗</em></a>
+        </div>
+      </div>
+      <a class="nav-link" href="#layanan">Layanan</a>
+      <a class="nav-link" href="#fasilitas">Fasilitas</a>
+      <a class="nav-link" href="#kontak">Kontak</a>
+    </nav>
+    <button class="magnetic-btn header-cta" type="button" data-open-reservation>Reservasi <span>↗</span></button>
+    <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-top"><span class="eyebrow">Menu utama</span><span>01—06</span></div>
+    <nav aria-label="Navigasi mobile">
+      <a href="#beranda"><small>01</small>Beranda</a>
+      <a href="#tentang"><small>02</small>Tentang</a>
+      <a href="#dokter"><small>03</small>Dokter kami</a>
+      <a href="#layanan"><small>04</small>Layanan</a>
+      <a href="#fasilitas"><small>05</small>Fasilitas</a>
+      <a href="#kontak"><small>06</small>Kontak</a>
+    </nav>
+    <div class="mobile-menu-bottom"><span>Jakarta Selatan · Indonesia</span><a href="https://wa.me/6281299990000" target="_blank" rel="noreferrer">WhatsApp ↗</a></div>
+  </div>
+
+  <main>
+    <section class="hero section-pad" id="beranda">
+      <div class="hero-copy">
+        <div class="sticker reveal-up"><span>✳</span> ruang aman untuk bertumbuh</div>
+        <h1 class="hero-title split-title">Setiap anak<br><em>punya</em> waktunya.</h1>
+        <p class="hero-lead reveal-up">Kami menemani proses tumbuh kembang anak dengan ilmu yang terukur, hati yang hangat, dan ruang yang membuat keluarga merasa pulang.</p>
+        <div class="hero-actions reveal-up">
+          <button class="magnetic-btn primary-btn" type="button" data-open-reservation>Mulai konsultasi <span>↗</span></button>
+          <a class="text-link" href="#layanan">Lihat layanan <span>↓</span></a>
+        </div>
+        <div class="hero-note reveal-up"><span class="tiny-avatars"><i class="avatar-a"></i><i class="avatar-b"></i><i class="avatar-c"></i></span><span>Dipercaya oleh<br><b>1.200+ keluarga</b></span></div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustrasi 3D balok mainan dan elemen langit" role="img">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-fallback" aria-hidden="true"><div class="fallback-cloud"></div><div class="fallback-sun">✦</div><div class="fallback-block block-one">A</div><div class="fallback-block block-two">B</div><div class="fallback-ball"></div></div>
+        <div class="art-caption"><span>01 / 04</span><span>play is a language</span></div>
+        <div class="scribble scribble-one">made<br>with care <span>↗</span></div>
+      </div>
+      <div class="scroll-cue"><span>Scroll untuk mengenal kami</span><i></i></div>
+    </section>
+
+    <div class="marquee-band" aria-label="Layanan unggulan">
+      <div class="marquee-track"><span>tumbuh dengan percaya diri</span><b>✳</b><span>terapi yang menyenangkan</span><b>✳</b><span>keluarga adalah partner kami</span><b>✳</b><span>tumbuh dengan percaya diri</span><b>✳</b><span>terapi yang menyenangkan</span><b>✳</b><span>keluarga adalah partner kami</span><b>✳</b></div>
+    </div>
+
+    <section class="intro section-pad" id="tentang">
+      <div class="section-kicker reveal-up"><span>02</span><i></i><span>Tentang demoluxdev</span></div>
+      <div class="intro-grid">
+        <h2 class="display-title reveal-up">Bukan tentang<br><em>mengejar.</em></h2>
+        <div class="intro-body reveal-up"><p class="large-copy">Tentang memahami. Tentang menemukan ritme yang paling tepat untuk setiap anak, lalu merayakan setiap kemajuan—sekecil apa pun.</p><p>demoluxdev lahir dari keyakinan bahwa klinik tumbuh kembang seharusnya terasa manusiawi. Di sini, asesmen bertemu permainan, keahlian bertemu empati, dan orang tua tidak pernah berjalan sendirian.</p><a href="#nilai" class="circle-link">Cerita kami <span>↗</span></a></div>
+      </div>
+      <div class="value-strip" id="nilai">
+        <div class="value-item reveal-up"><span>01</span><h3>Dengar lebih dulu</h3><p>Karena setiap anak punya cerita yang unik.</p><i>↗</i></div>
+        <div class="value-item reveal-up"><span>02</span><h3>Ukur dengan jernih</h3><p>Data membantu kita melihat langkah berikutnya.</p><i>↗</i></div>
+        <div class="value-item reveal-up"><span>03</span><h3>Rayakan bersama</h3><p>Kemajuan kecil tetap layak dirayakan besar.</p><i>↗</i></div>
+      </div>
+    </section>
+
+    <section class="stats-section section-pad">
+      <div class="stats-heading reveal-up"><span class="eyebrow">Yang sudah tumbuh bersama kami</span><p>Angka hanyalah bagian kecil dari cerita. Tapi kami senang menyimpan catatan baik ini.</p></div>
+      <div class="stats-grid">
+        <div class="stat reveal-up"><strong data-count="1200" data-suffix="+">0</strong><span>keluarga didampingi</span></div>
+        <div class="stat reveal-up"><strong data-count="8" data-suffix=" tahun">0</strong><span>pengalaman merawat</span></div>
+        <div class="stat reveal-up"><strong data-count="96" data-suffix="%">0</strong><span>orang tua merekomendasikan</span></div>
+        <div class="stat stat-note reveal-up"><span class="sun-icon">✦</span><p>“Pelan-pelan, tapi selalu maju.”</p></div>
+      </div>
+    </section>
+
+    <section class="services section-pad" id="layanan">
+      <div class="section-heading reveal-up"><div class="section-kicker"><span>03</span><i></i><span>Yang kami lakukan</span></div><h2 class="display-title">Satu tujuan,<br><em>banyak cara.</em></h2><p class="heading-note">Pendekatan kami dirancang lintas disiplin agar anak mendapat dukungan yang utuh, bukan sepotong-sepotong.</p></div>
+      <div class="service-list">
+        <a class="service-row reveal-up" href="#reservasi"><span class="service-num">01</span><h3>Stimulasi tumbuh kembang</h3><span class="service-desc">Milestone · Asesmen awal</span><span class="row-arrow">↗</span></a>
+        <a class="service-row reveal-up" href="#reservasi"><span class="service-num">02</span><h3>Terapi wicara</h3><span class="service-desc">Komunikasi · Bahasa · Artikulasi</span><span class="row-arrow">↗</span></a>
+        <a class="service-row reveal-up" href="#reservasi"><span class="service-num">03</span><h3>Terapi okupasi</h3><span class="service-desc">Sensorik · Motorik · Fokus</span><span class="row-arrow">↗</span></a>
+        <a class="service-row reveal-up" href="#reservasi"><span class="service-num">04</span><h3>Fisioterapi anak</h3><span class="service-desc">Gerak · Keseimbangan · Kekuatan</span><span class="row-arrow">↗</span></a>
+        <a class="service-row reveal-up" href="#reservasi"><span class="service-num">05</span><h3>Konsultasi orang tua</h3><span class="service-desc">Parent coaching · Konseling</span><span class="row-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="quote-section section-pad">
+      <div class="quote-deco">“</div><blockquote class="reveal-up">“Di sini kami tidak mencari anak yang sempurna. Kami membantu anak merasa cukup aman untuk menjadi dirinya sendiri.”</blockquote><div class="quote-credit reveal-up"><span class="line"></span><span>— dr. Anindya Prameswari, Sp.A(K)<br><small>Founder & Dokter Tumbuh Kembang</small></span></div>
+    </section>
+
+    <section class="doctors section-pad" id="dokter">
+      <div class="section-heading doctors-heading reveal-up"><div class="section-kicker"><span>04</span><i></i><span>Orang-orang di baliknya</span></div><h2 class="display-title">Kenalan dengan<br><em>tim kecil kami.</em></h2><a class="text-link desktop-only" href="#kontak">Tanya jadwal dokter <span>↗</span></a></div>
+      <div class="doctor-grid">
+        <article class="doctor-card reveal-up"><div class="portrait portrait-a"><img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=700&q=85" alt="dr. Anindya Prameswari, Sp.A(K)" loading="lazy" onerror="this.classList.add('img-failed')"><span class="portrait-fallback">AN</span><span class="portrait-tag">01 / 05</span></div><div class="doctor-meta"><div><h3>dr. Anindya Prameswari, Sp.A(K)</h3><p>Dokter Spesialis Anak · Tumbuh Kembang</p></div><button type="button" aria-label="Lihat profil dr. Anindya">↗</button></div></article>
+        <article class="doctor-card reveal-up"><div class="portrait portrait-b"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=85" alt="dr. Raditya Mahendra, Sp.KFR" loading="lazy" onerror="this.classList.add('img-failed')"><span class="portrait-fallback">RM</span><span class="portrait-tag">02 / 05</span></div><div class="doctor-meta"><div><h3>dr. Raditya Mahendra, Sp.KFR</h3><p>Rehabilitasi Medik</p></div><button type="button" aria-label="Lihat profil dr. Raditya">↗</button></div></article>
+        <article class="doctor-card reveal-up"><div class="portrait portrait-c"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=85" alt="Citra Larasati, M.Psi., Psikolog" loading="lazy" onerror="this.classList.add('img-failed')"><span class="portrait-fallback">CL</span><span class="portrait-tag">03 / 05</span></div><div class="doctor-meta"><div><h3>Citra Larasati, M.Psi., Psikolog</h3><p>Psikolog Anak</p></div><button type="button" aria-label="Lihat profil Citra">↗</button></div></article>
+        <article class="doctor-card reveal-up"><div class="portrait portrait-d"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=700&q=85" alt="Bagas Wirawan, S.Tr.Wic" loading="lazy" onerror="this.classList.add('img-failed')"><span class="portrait-fallback">BW</span><span class="portrait-tag">04 / 05</span></div><div class="doctor-meta"><div><h3>Bagas Wirawan, S.Tr.Wic</h3><p>Terapis Wicara</p></div><button type="button" aria-label="Lihat profil Bagas">↗</button></div></article>
+        <article class="doctor-card reveal-up"><div class="portrait portrait-e"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=85" alt="Nadira Kusumawardani, S.Tr.OT" loading="lazy" onerror="this.classList.add('img-failed')"><span class="portrait-fallback">NK</span><span class="portrait-tag">05 / 05</span></div><div class="doctor-meta"><div><h3>Nadira Kusumawardani, S.Tr.OT</h3><p>Terapis Okupasi</p></div><button type="button" aria-label="Lihat profil Nadira">↗</button></div></article>
+      </div>
+    </section>
+
+    <section class="facility section-pad" id="fasilitas">
+      <div class="facility-copy reveal-up"><div class="section-kicker"><span>05</span><i></i><span>Ruang untuk bertumbuh</span></div><h2 class="display-title">Klinik yang<br><em>terasa seperti rumah.</em></h2><p>Warna yang menenangkan, sudut-sudut untuk eksplorasi, dan detail kecil yang membuat anak ingin kembali. Kami merancang ruang dengan satu pertanyaan: “Apa yang akan membuat mereka merasa nyaman?”</p><button class="text-link" type="button" data-open-gallery>Jelajahi fasilitas <span>↗</span></button></div>
+      <div class="facility-collage reveal-up"><button class="facility-image facility-large" type="button" data-gallery="Ruang sensori"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=85" alt="Anak bermain di ruang sensori" loading="lazy" onerror="this.classList.add('img-failed')"><span>ruang sensori</span></button><button class="facility-image facility-small" type="button" data-gallery="Area bermain"><img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=85" alt="Anak bermain di area bermain klinik" loading="lazy" onerror="this.classList.add('img-failed')"><span>area bermain</span></button><div class="collage-note"><span>06</span><p>Sudut kecil<br>untuk ide besar.</p><i>✳</i></div></div>
+    </section>
+
+    <section class="testimonial-section section-pad">
+      <div class="testimonial-top reveal-up"><span class="eyebrow">Cerita dari ruang tunggu</span><span>06 / suara keluarga</span></div>
+      <div class="testimonial-main"><div class="testimonial-mark">“</div><div><blockquote class="testimonial-quote">“Awalnya kami datang dengan banyak pertanyaan. Pulang-pulang, kami membawa harapan yang lebih jelas.”</blockquote><div class="testimonial-author"><span class="author-avatar"></span><span><b>Rani, ibu dari Aksa</b><small>Klien demoluxdev sejak 2022</small></span></div></div></div>
+      <div class="testimonial-dots"><i class="active"></i><i></i><i></i><span>Geser untuk cerita lain →</span></div>
+    </section>
+
+    <section class="schedule section-pad" id="jadwal">
+      <div class="section-heading reveal-up"><div class="section-kicker"><span>07</span><i></i><span>Datang dan bertemu</span></div><h2 class="display-title">Pilih waktu yang<br><em>paling nyaman.</em></h2></div>
+      <div class="schedule-box reveal-up"><div class="schedule-tabs"><button class="schedule-tab active" type="button" data-day-index="0"><b>Senin</b><small></small></button><button class="schedule-tab" type="button" data-day-index="1"><b>Selasa</b><small></small></button><button class="schedule-tab" type="button" data-day-index="2"><b>Rabu</b><small></small></button><button class="schedule-tab" type="button" data-day-index="3"><b>Kamis</b><small></small></button><button class="schedule-tab" type="button" data-day-index="4"><b>Jumat</b><small></small></button></div><div class="schedule-content"><div class="schedule-day-label"><span></span><small>WIB · Jakarta Selatan</small></div><div class="appointment-list"><div class="appointment"><span class="appointment-time">09:00 — 10:00</span><span class="appointment-doctor"><span class="schedule-avatar avatar-a"></span><span><b>dr. Anindya Prameswari</b><small>Dokter Spesialis Anak · Tumbuh Kembang</small></span></span><em class="open">Tersedia</em><button type="button" class="schedule-select" data-open-reservation data-doctor="dr. Anindya Prameswari" data-time="09:00 — 10:00">Pilih waktu ↗</button></div><div class="appointment"><span class="appointment-time">10:30 — 11:30</span><span class="appointment-doctor"><span class="schedule-avatar avatar-c"></span><span><b>Citra Larasati, M.Psi.</b><small>Psikolog Anak</small></span></span><em class="open">Tersedia</em><button type="button" class="schedule-select" data-open-reservation data-doctor="Citra Larasati, M.Psi." data-time="10:30 — 11:30">Pilih waktu ↗</button></div><div class="appointment"><span class="appointment-time">13:00 — 14:00</span><span class="appointment-doctor"><span class="schedule-avatar avatar-d"></span><span><b>Bagas Wirawan, S.Tr.Wic</b><small>Terapis Wicara</small></span></span><em class="full">Penuh</em><button type="button" disabled>Penuh</button></div></div></div></div>
+    </section>
+
+    <section class="gallery-section section-pad" id="galeri">
+      <div class="gallery-head reveal-up"><div><div class="section-kicker"><span>08</span><i></i><span>Sekilas dari dalam</span></div><h2 class="display-title">Hari-hari kecil,<br><em>kenangan besar.</em></h2></div><button class="circle-link" type="button" data-open-gallery>Lihat semua <span>↗</span></button></div>
+      <div class="gallery-grid"><button class="gallery-tile tile-one reveal-up" type="button" data-gallery="Ruang bermain"><img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1200&q=85" alt="Anak bermain di ruang klinik" loading="lazy" onerror="this.classList.add('img-failed')"><span>ruang bermain</span></button><button class="gallery-tile tile-two reveal-up" type="button" data-gallery="Sesi terapi"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85" alt="Anak mengikuti sesi terapi" loading="lazy" onerror="this.classList.add('img-failed')"><span>sesi terapi</span></button><button class="gallery-tile tile-three reveal-up" type="button" data-gallery="Detail kecil"><img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=85" alt="Anak menyusun balok warna-warni" loading="lazy" onerror="this.classList.add('img-failed')"><span>susun balok</span></button><button class="gallery-tile tile-four reveal-up" type="button" data-gallery="Hari pertama"><img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=1200&q=85" alt="Hari pertama anak di klinik" loading="lazy" onerror="this.classList.add('img-failed')"><span>hari pertama</span></button></div>
+    </section>
+
+    <section class="cta-section section-pad" id="reservasi"><div class="cta-inner reveal-up"><span class="sun-icon">✦</span><p class="eyebrow">Langkah pertama dimulai dari sini</p><h2 class="display-title">Siap menemani<br><em>tumbuhnya?</em></h2><p>Konsultasikan kebutuhan anak bersama tim kami. Tidak perlu menunggu semuanya sempurna.</p><button class="magnetic-btn primary-btn" type="button" data-open-reservation>Buat reservasi <span>↗</span></button><span class="cta-doodle">take it<br>one step<br>at a time ↗</span></div></section>
+
+    <section class="contact-section section-pad" id="kontak"><div class="contact-grid"><div class="contact-intro reveal-up"><div class="section-kicker"><span>09</span><i></i><span>Temukan kami</span></div><h2 class="display-title">Mari ngobrol<br><em>lebih dekat.</em></h2><p>Kalau masih ragu harus mulai dari mana, sapa kami. Tim front desk kami siap membantu.</p><a class="contact-link" href="https://wa.me/6281299990000" target="_blank" rel="noreferrer">WhatsApp kami <span>↗</span></a></div><div class="contact-details reveal-up"><div class="contact-detail"><span>Alamat</span><p>Jl. Kemang Raya No. 18<br>Jakarta Selatan 12730</p><a href="#peta">Buka di peta ↗</a></div><div class="contact-detail"><span>Jam buka</span><p>Senin—Jumat · 08.00—18.00<br>Sabtu · 08.00—14.00</p></div><div class="contact-detail"><span>Hubungi</span><p>+62 812 9999 0000<br>halo@demoluxdev.id</p></div></div><div class="map-card reveal-up" id="peta"><div class="map-grid"></div><div class="map-pin">✦<span>demoluxdev</span></div><div class="map-caption"><span>Jakarta Selatan</span><span>lihat peta ↗</span></div></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-top"><a class="brand" href="#beranda"><span class="brand-mark"><i></i><i></i><i></i></span><span>demoluxdev</span></a><p>Tempat kecil untuk<br>tumbuh lebih besar.</p><div class="footer-social"><a href="#kontak">Instagram ↗</a><a href="#kontak">WhatsApp ↗</a><a href="#kontak">Email ↗</a></div></div><div class="footer-word">demoluxdev</div><div class="footer-bottom"><span>© 2024 demoluxdev. Dibuat dengan perhatian.</span><span>Jakarta · Indonesia <i>✳</i></span></div></footer>
+
+  <a class="whatsapp-float" href="https://wa.me/6281299990000" target="_blank" rel="noreferrer" aria-label="Hubungi demoluxdev via WhatsApp">⌁<span>Butuh bantuan?</span></a>
+
+  <div class="modal-backdrop" data-modal-backdrop aria-hidden="true"><div class="reservation-modal" role="dialog" aria-modal="true" aria-labelledby="reservation-title"><button class="modal-close" type="button" data-close-modal aria-label="Tutup">×</button><div class="modal-progress"><span class="progress-step active">01</span><i></i><span class="progress-step">02</span><i></i><span class="progress-step">03</span></div><div class="reservation-step active" data-step="1"><span class="eyebrow">Mari mulai pelan-pelan</span><h2 id="reservation-title">Ceritakan<br><em>si kecil.</em></h2><p>Informasi ini membantu kami menyiapkan percakapan pertama yang lebih relevan.</p><label>Nama anak<input type="text" placeholder="Nama panggilan anak" autocomplete="off"></label><div class="form-row"><label>Usia<input type="text" placeholder="Contoh: 4 tahun"></label><label>Nama orang tua<input type="text" placeholder="Nama Anda"></label></div><button class="magnetic-btn primary-btn form-next" type="button">Lanjut <span>→</span></button></div><div class="reservation-step" data-step="2"><span class="eyebrow">Langkah kedua</span><h2>Pilih kebutuhan<br><em>yang utama.</em></h2><p>Boleh pilih lebih dari satu. Kita bisa bicarakan sisanya nanti.</p><div class="choice-grid"><button type="button" class="choice">Stimulasi tumbuh kembang</button><button type="button" class="choice">Terapi wicara</button><button type="button" class="choice">Terapi okupasi</button><button type="button" class="choice">Konsultasi orang tua</button></div><button class="magnetic-btn primary-btn form-next" type="button">Lanjut <span>→</span></button></div><div class="reservation-step" data-step="3"><span class="eyebrow">Langkah terakhir</span><h2>Atur waktu<br><em>bertemu.</em></h2><p>Tim kami akan mengonfirmasi jadwal melalui WhatsApp.</p><label>Nomor WhatsApp<input type="tel" placeholder="08xxxxxxxxxx"></label><label>Pilihan waktu<select><option>Senin—Jumat, pagi</option><option>Senin—Jumat, siang</option><option>Sabtu, pagi</option></select></label><button class="magnetic-btn primary-btn form-submit" type="button">Kirim permintaan <span>↗</span></button></div><div class="reservation-success"><span class="success-mark">✦</span><span class="eyebrow">Permintaan terkirim</span><h2>Sampai bertemu,<br><em>keluarga hebat.</em></h2><p>Tim kami akan menghubungi Anda dalam waktu maksimal 1×24 jam.</p><button class="text-link" type="button" data-close-modal>Tutup jendela <span>×</span></button></div></div></div>
+
+  <div class="gallery-modal modal-backdrop" data-gallery-modal aria-hidden="true"><div class="gallery-modal-inner"><button class="modal-close" type="button" data-close-gallery aria-label="Tutup">×</button><div class="lightbox-image"></div><div class="lightbox-caption"><span data-lightbox-title>Ruang bermain</span><span>demoluxdev / 2024</span></div></div></div>
+</body>
+</html>
