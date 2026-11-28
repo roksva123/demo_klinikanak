@@ -109,18 +109,23 @@
       canvas?.style.setProperty('display', 'none');
       return;
     }
+    const isMobile = window.innerWidth < 680;
+    const bounds = visual.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) {
+      requestAnimationFrame(initThree);
+      return;
+    }
     try {
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(35, visual.clientWidth / visual.clientHeight, .1, 100);
+      const camera = new THREE.PerspectiveCamera(35, bounds.width / bounds.height, .1, 100);
       camera.position.set(0, 0, 9);
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+      renderer.setSize(bounds.width, bounds.height, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       scene.add(new THREE.HemisphereLight(0xfff8ee, 0xc4a580, 2.3));
       const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-3, 5, 5); scene.add(key);
       const group = new THREE.Group(); scene.add(group);
-      const isMobile = window.innerWidth < 680;
       const matte = (color) => new THREE.MeshStandardMaterial({ color, roughness: .8, metalness: 0 });
       const blockGeo = new THREE.BoxGeometry(1.5, 1.5, 1.5);
       const createBlock = (color, letter, position, rotation) => {
@@ -144,7 +149,10 @@
       let mouseX = 0, mouseY = 0;
       window.addEventListener('pointermove', (event) => { mouseX = (event.clientX / window.innerWidth - .5) * 2; mouseY = (event.clientY / window.innerHeight - .5) * 2; }, { passive: true });
       const resize = () => { const bounds = visual.getBoundingClientRect(); const width = Math.max(1, bounds.width); const height = Math.max(1, bounds.height); camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height, false); };
-      window.addEventListener('resize', resize); resize();
+      window.addEventListener('resize', resize, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(resize).observe(visual);
+      requestAnimationFrame(resize);
+      window.addEventListener('load', resize, { once: true, passive: true });
       const clock = new THREE.Clock();
       let renderFrame = 0;
       let heroVisible = true;
