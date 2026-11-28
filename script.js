@@ -5,19 +5,24 @@
   const mobileMenu = document.querySelector('.mobile-menu');
   const cursor = document.querySelector('.cursor');
 
-  if (!reduceMotion && window.Lenis) {
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.3 });
-    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
+  const canUseLenis = !reduceMotion && window.matchMedia('(min-width: 681px)').matches && window.Lenis;
+  if (canUseLenis) {
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false });
     if (window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
+    } else {
+      let lenisFrame;
+      const runLenis = (time) => { lenis.raf(time); lenisFrame = requestAnimationFrame(runLenis); };
+      lenisFrame = requestAnimationFrame(runLenis);
     }
   }
 
-  window.addEventListener('scroll', () => header.classList.toggle('is-compact', window.scrollY > 35), { passive: true });
+  let scrollFrame = 0;
+  window.addEventListener('scroll', () => { if (scrollFrame) return; scrollFrame = requestAnimationFrame(() => { header.classList.toggle('is-compact', window.scrollY > 35); scrollFrame = 0; }); }, { passive: true });
+  window.addEventListener('scroll', () => { if (window.scrollX !== 0) window.scrollTo(0, window.scrollY); }, { passive: true });
 
   const closeMobile = () => {
     menuToggle?.classList.remove('is-open');
@@ -36,10 +41,15 @@
   mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMobile));
 
   if (cursor && window.matchMedia('(pointer:fine)').matches) {
+    let cursorFrame = 0;
+    let cursorX = 0;
+    let cursorY = 0;
     window.addEventListener('mousemove', (event) => {
-      cursor.style.left = `${event.clientX}px`;
-      cursor.style.top = `${event.clientY}px`;
-    });
+      cursorX = event.clientX;
+      cursorY = event.clientY;
+      if (cursorFrame) return;
+      cursorFrame = requestAnimationFrame(() => { cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`; cursorFrame = 0; });
+    }, { passive: true });
     document.querySelectorAll('a, button').forEach((element) => {
       element.addEventListener('mouseenter', () => cursor.classList.add('is-hover'));
       element.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
@@ -92,17 +102,19 @@
 
   const canvas = document.getElementById('hero-canvas');
   function initThree() {
-    if (!canvas || !window.THREE || !window.WebGLRenderingContext) {
+    const visual = canvas?.closest('.hero-visual');
+    const weakDevice = Number(navigator.hardwareConcurrency || 8) <= 4;
+    if (!canvas || !visual || weakDevice || !window.THREE || !window.WebGLRenderingContext) {
       document.querySelector('.hero-fallback')?.style.setProperty('display', 'block');
+      canvas?.style.setProperty('display', 'none');
       return;
     }
     try {
       const scene = new THREE.Scene();
-      const visual = canvas.closest('.hero-visual');
       const camera = new THREE.PerspectiveCamera(35, visual.clientWidth / visual.clientHeight, .1, 100);
       camera.position.set(0, 0, 9);
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
       renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       scene.add(new THREE.HemisphereLight(0xfff8ee, 0xc4a580, 2.3));
@@ -134,14 +146,26 @@
       const resize = () => { const bounds = visual.getBoundingClientRect(); const width = Math.max(1, bounds.width); const height = Math.max(1, bounds.height); camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height, false); };
       window.addEventListener('resize', resize); resize();
       const clock = new THREE.Clock();
-      const render = () => {
+      let renderFrame = 0;
+      let heroVisible = true;
+      let lastFrame = 0;
+      const render = (time = 0) => {
+        if (!heroVisible || document.hidden) { renderFrame = 0; return; }
+        const frameInterval = isMobile ? 1000 / 30 : 0;
+        if (time - lastFrame < frameInterval) { renderFrame = requestAnimationFrame(render); return; }
+        lastFrame = time;
         const elapsed = clock.getElapsedTime();
-        group.rotation.y += ((mouseX * .18) - group.rotation.y) * .025;
-        group.rotation.x += ((mouseY * -.12) - group.rotation.x) * .025;
+        const targetY = Math.max(-.3, Math.min(.3, mouseX * .18));
+        const targetX = Math.max(-.3, Math.min(.3, mouseY * -.12));
+        group.rotation.y += (targetY - group.rotation.y) * .025;
+        group.rotation.x += (targetX - group.rotation.x) * .025;
         blockA.rotation.y += .002; blockB.rotation.y -= .0015; sphere.position.y = -1.35 + Math.sin(elapsed * 1.4) * .12; star.rotation.y += .006; cloud.position.y = 2.2 + Math.sin(elapsed * .5) * .08;
-        renderer.render(scene, camera); requestAnimationFrame(render);
+        renderer.render(scene, camera); renderFrame = requestAnimationFrame(render);
       };
-      render();
+      const visibilityObserver = new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; if (heroVisible && !document.hidden && !renderFrame) renderFrame = requestAnimationFrame(render); }, { threshold: 0.05 });
+      visibilityObserver.observe(visual);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && heroVisible && !renderFrame) renderFrame = requestAnimationFrame(render); }, { passive: true });
+      renderFrame = requestAnimationFrame(render);
     } catch (error) { document.querySelector('.hero-fallback')?.style.setProperty('display', 'block'); canvas.style.display = 'none'; }
   }
   if (document.readyState === 'complete') initThree(); else window.addEventListener('load', initThree, { once: true });
